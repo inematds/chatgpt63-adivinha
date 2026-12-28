@@ -18,19 +18,19 @@ The tests were recorded on video by an Indian tech creator, using GPT-6.3 Astra,
 
 | Test | Result | What happened |
 |---|---|---|
-| Writing with a pen, paper hidden | **Got it** | Three sentences: in Hindi, in English and mixing both languages. Almost everything was right. |
-| Photo torn by hand | **Got it** | Put the photo back together in 8 to 10 minutes, according to the creator. |
+| Writing with a pen, paper hidden | **Got it right** | Three sentences: in Hindi, in English and mixing both languages. Almost everything was right. |
+| Photo torn by hand | **Got it right** | Put the photo back together in 8 to 10 minutes, according to the creator. |
 | Photo put through a shredder | **Partly** | Joined some of the strips. In the final image, it swapped one of the people for a famous person who wasn't in the photo. |
-| Simple unlock pattern, a Z shape | **Got it** | Got the shape of the pattern right. One end was slightly out of place. |
-| Hard unlock pattern | **Got it** | Got the path right and warned that the start was the least certain part. |
+| Simple unlock pattern, a Z shape | **Got it right** | Got the shape of the pattern right. One end was slightly out of place. |
+| Hard unlock pattern | **Got it right** | Got the path right and warned that the start was the least certain part. |
 | Number dialed on a phone | **With help from sound** | It got it wrong the first time. It got 5876458 right when it combined the sound of the keys, which has a technical name (DTMF), with the movement of the finger. |
-| Passcode with letters | **Missed** | Guessed a different word and warned that its confidence was low. |
-| Four-digit passcode, in one chat | **Got it** | The passcode was 2418. It got it on the first guess, after almost 5 minutes. |
-| The same passcode, in another chat | **Missed** | Said 2837, with low confidence. |
-| Lip-reading a mantra, no sound | **Missed** | Made up a conversation. It only recognized the mantra after being told it was Sanskrit. |
+| Passcode with letters | **Got it wrong** | Guessed a different word and warned that its confidence was low. |
+| Four-digit passcode, in one chat | **Got it right** | The passcode was 2418. It got it on the first guess, after almost 5 minutes. |
+| The same passcode, in another chat | **Got it wrong** | Said 2837, with low confidence. |
+| Lip-reading a mantra, no sound | **Got it wrong** | Made up a conversation. It only recognized the mantra after being told it was Sanskrit. |
 | Lip-reading a whisper in English, no sound | **Partly** | The beginning and end were right. In the middle, a request for tea turned into something else. |
-| Die inside a cup | **Missed** | Said 4. It was 1. |
-| Coin | **Missed** | Said heads. It was tails. |
+| Die inside a cup | **Got it wrong** | Said 4. It was 1. |
+| Coin | **Got it wrong** | Said heads. It was tails. |
 
 When it got the passcode 2418 right, it is ChatGPT itself that says it used only the finger movement, without listening to the audio. No one else checked this.
 
@@ -68,6 +68,8 @@ This guide helps you understand the risk and protect your passcode. In it you'll
 - **The ready-made prompt:** for your AI to find the menus on your device, without ever asking for your passcode.
 
 ## Sources
+
+All in English:
 
 - [AI Acumen](https://aiacumen.org/blog/can-gpt-6-3-astra-guess-your-pin): a fact-check of the videos that circulated, including the tests by Intelligence and by the reporter at The Verge.
 - [Unlock pattern study](https://eprints.whiterose.ac.uk/id/eprint/151222/), presented at NDSS 2017.

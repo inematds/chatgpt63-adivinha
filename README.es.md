@@ -6,7 +6,7 @@
 
 ## Qué es
 
-El nuevo ChatGPT acertó una clave de cuatro números sin ver la pantalla del celular, y falló la misma clave en otra conversación. Esta guía gratuita es para quienes desbloquean el celular y escriben claves en la calle, en el autobús y en el cajero automático. Verás qué acertó y qué falló la IA en cada prueba grabada, qué encontraron otras pruebas y estudios, y cinco maneras de proteger tu clave. Es solo para leer: no hay ningún programa que instalar. INEMA no repitió las pruebas.
+El nuevo ChatGPT acertó una clave de cuatro números sin ver la pantalla del celular, y falló con la misma clave en otra conversación. Esta guía gratuita es para quienes desbloquean el celular y escriben claves en la calle, en el autobús y en el cajero automático. Verás qué acertó y qué falló la IA en cada prueba grabada, qué encontraron otras pruebas y estudios, y cinco maneras de proteger tu clave. Es solo para leer: no hay ningún programa que instalar. INEMA no repitió las pruebas.
 
 ## 📖 Guía de uso
 
