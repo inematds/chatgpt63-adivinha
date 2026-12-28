@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Adivinha — a sua mão entrega a senha do celular?</title>
+<meta name="description" content="O novo ChatGPT acertou uma senha sem ver a tela, e errou a mesma senha em outra conversa. Veja o resultado de cada teste e cinco jeitos de proteger a sua.">
+<meta property="og:title" content="O ChatGPT descobre a sua senha por um vídeo da sua mão?">
+<meta property="og:description" content="O placar de cada teste e cinco jeitos de proteger a sua senha. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/chatgpt63-adivinha/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/chatgpt63-adivinha/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/chatgpt63-adivinha/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/chatgpt63-adivinha/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+
+.questao .q-img{max-width:620px;margin:18px 0}
+#importantes h2{margin-bottom:28px}
+.questao+.questao{margin-top:44px}
+#passos .passo:last-child:nth-child(odd){grid-column:1/-1}
+.trava{border-left:3px solid var(--fill);padding-left:14px;margin:26px 0 0;color:var(--txt);max-width:46em}
+#testes .tabela-wrap{margin-top:26px}#testes tbody th{white-space:normal;max-width:19em}
+#testes b[class^=r-]{display:inline-block;white-space:nowrap;border:1px solid var(--dash);border-radius:99px;padding:3px 12px;font:600 .9rem/1.4 Sora,sans-serif}
+#testes .r-ok{border-color:var(--ok)!important;background:var(--okbg)}#testes .r-nao{border-color:var(--bad)!important;background:var(--badbg)}
+#testes .r-meio{border-style:dashed!important}
+#testes .mini{max-width:48em}
+@media(max-width:640px){#testes .tabela-wrap::before{display:none}#testes .tabela-wrap{background:none}#testes td:last-child::before{display:none}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🔐 ChatGPT Adivinha</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#passos">5 jeitos de se proteger</a><a href="#testes">O placar</a><a href="#jeitos">4 perguntas</a><a href="#quanto-custa">Quanto custa</a><a href="#prova">Fontes</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">ChatGPT Adivinha</span> <span class="esp">O teste da senha</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Você esconde a tela.</span> <span class="l">A IA olha a sua mão.</span> <span class="l"><em>Proteja a sua senha.</em></span></span>
+</h1>
+<p class="lead">Num teste gravado, o GPT-6.3 Astra, modelo novo do ChatGPT, acertou uma senha de quatro números sem ver a tela. Em outra conversa, errou a mesma senha. Se você digita senha na rua, no ônibus ou no caixa eletrônico, veja quando ele acerta, quando é chute e como proteger a sua.</p>
+</div>
+<figure class="f2"><img alt="Banner do guia ChatGPT Adivinha: a sua mão pode entregar a sua senha" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#testes">Ver o placar dos testes</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e só para ler: não há nada para instalar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Só defesa: como proteger a sua senha.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>As fontes e os estudos no fim da página.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Pessoa digita no celular dentro do ônibus enquanto outra aponta a câmera de um celular" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Para que serve este guia</p>
+<p class="frase"><strong>Você quer saber se um vídeo da sua mão basta para alguém descobrir a sua senha.</strong> Este guia gratuito mostra três coisas:</p>
+<ul class="tres-j">
+<li>o placar: o que o ChatGPT acertou e o que errou em cada teste gravado;</li>
+<li>a conferência: o que outros testes e estudos encontraram;</li>
+<li>a proteção: cinco jeitos simples de guardar a sua senha.</li>
+</ul>
+<p class="mut">Os testes são de um criador indiano de tecnologia, que gravou tudo em vídeo. O INEMA não refez nenhum: aqui você lê o que apareceu na tela e na fala dele, com as ressalvas.</p>
+<h2 style="margin-top:44px">O que mudou no ChatGPT</h2>
+<p class="sub">O modelo novo assiste ao vídeo e também escuta. Ele separa a gravação em muitas fotos e compara uma com a outra. Assim, consegue seguir o caminho de um dedo ou de uma caneta, mesmo quando a tela ou o papel não aparece.</p>
+<p class="analogia"><b>Como no dia a dia:</b> é como adivinhar o que alguém desenha no ar. Você não vê o papel, mas segue a mão.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Por onde começar</p>
+<h2>Escolha a frase que é a sua cara</h2>
+<p class="sub">São quatro perguntas sobre o mesmo assunto. Dá para começar por qualquer uma.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Dedo aperta uma tecla do celular e ondas de som saem dela" height="507" loading="lazy" src="assets/quem-1.jpg" width="760"><span class="mp-n">1 · No celular</span><b>“Ele descobre mesmo a minha senha?”</b><span class="mp-d">Você desbloqueia o celular na frente dos outros.</span></a>
+<a class="mp" href="#parte-2"><img alt="Copo virado sobre um dado, com uma moeda ao lado" height="507" loading="lazy" src="assets/quem-2.jpg" width="760"><span class="mp-n">2 · Fora do celular</span><b>“Ele lê até o que eu escrevo no papel?”</b><span class="mp-d">Você viu os vídeos que circulam e ficou em dúvida.</span></a>
+<a class="mp" href="#parte-3"><img alt="Lupa sobre um celular mostra marcas de dedo em azul" height="507" loading="lazy" src="assets/quem-3.jpg" width="760"><span class="mp-n">3 · Verdade ou exagero</span><b>“Mais alguém conseguiu isso?”</b><span class="mp-d">Você não acredita num vídeo só.</span></a>
+<a class="mp" href="#parte-4"><img alt="Polegar no leitor de digital de um celular, com luz verde" height="507" loading="lazy" src="assets/quem-4.jpg" width="760"><span class="mp-n">4 · Como se proteger</span><b>“O que eu mudo no meu celular hoje?”</b><span class="mp-d">Você quer resolver em poucos minutos.</span></a>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Quadro com os seis assuntos do guia: a senha, o som, a escrita, os estudos, a proteção e as fontes" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como fazer</p>
+<h2>Cinco jeitos de proteger a sua senha</h2>
+<p class="sub">Três você ajusta uma vez no celular. Dois são hábito.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Em público, use a digital ou o rosto</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Desbloqueia com o dedo ou com o rosto, sem digitar nada.</p></div>
+<p class="porque"><span>Por quê</span> Não sobra senha para filmar.</p>
+<a class="ir" href="#parte-4">Fazer agora, na parte 4</a></article>
+
+<article class="passo">
+<header><span class="n">2</span><h3>Se precisar digitar, cubra tudo</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Vira a tela para o corpo e cobre a mão e o teclado inteiro.</p></div>
+<p class="porque"><span>Por quê</span> Num estudo com caixa eletrônico, cobrir só a mão que digita não bastou.</p>
+<a class="ir" href="#parte-3">Ver esse estudo, na parte 3</a></article>
+
+<article class="passo">
+<header><span class="n">3</span><h3>Troque o desenho por uma senha longa, com letras</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Deixa de ligar os pontos e cria uma senha longa.</p></div>
+<p class="porque"><span>Por quê</span> No teste, a IA acertou os dois desenhos e falhou na senha com letras.</p>
+<a class="ir" href="#parte-4">Fazer agora, na parte 4</a></article>
+
+<article class="passo">
+<header><span class="n">4</span><h3>Desligue o som das teclas do telefone</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Desliga uma vez, nos ajustes de som.</p></div>
+<div class="quem"><span class="tag prog">O celular</span><p>Para de apitar quando você disca.</p></div>
+<p class="porque"><span>Por quê</span> Quem grava perto de você não leva essa pista.</p>
+<a class="ir" href="#parte-4">Fazer agora, na parte 4</a></article>
+
+<article class="passo">
+<header><span class="n">5</span><h3>Não poste vídeo da sua mão digitando</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Assiste ao vídeo antes de publicar e corta o trecho em que digita uma senha.</p></div>
+<p class="porque"><span>Por quê</span> A câmera pode ser a da loja, a de alguém do seu lado ou a do vídeo que você mesmo posta.</p>
+<a class="ir" href="#parte-4">Ver o que fazer em cada lugar, na parte 4</a></article>
+</div>
+<p class="trava"><b>E se o seu celular tiver a opção de embaralhar os números, ligue.</b> A posição muda toda vez, e fica bem mais difícil ligar o movimento ao número.</p>
+</div></section>
+
+<section id="testes"><div class="wrap">
+<p class="kicker">O placar</p>
+<h2>O que o ChatGPT acertou e o que errou</h2>
+<p class="sub">Todos os testes foram gravados pelo criador indiano com o GPT-6.3 Astra. Quando a fala e a tela não batiam, valeu a tela.</p>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Teste</th><th>Resultado</th><th>O que aconteceu</th></tr></thead><tbody>
+<tr><th>Escrita com a caneta, papel escondido</th><td data-c="Resultado"><b class="r-ok">Acertou</b></td><td data-c="O que aconteceu">Três frases, em hindi, em inglês e com as duas línguas. Quase tudo certo.</td></tr>
+<tr><th>Foto rasgada à mão</th><td data-c="Resultado"><b class="r-ok">Acertou</b></td><td data-c="O que aconteceu">Remontou a foto em 8 a 10 minutos, segundo o criador.</td></tr>
+<tr><th>Foto no triturador</th><td data-c="Resultado"><b class="r-meio">Em parte</b></td><td data-c="O que aconteceu">Juntou parte das tiras. Na imagem final, trocou uma das pessoas por outra, famosa, que não estava na foto.</td></tr>
+<tr><th>Desenho de desbloqueio simples, em Z</th><td data-c="Resultado"><b class="r-ok">Acertou</b></td><td data-c="O que aconteceu">Acertou a forma do padrão. Uma ponta ficou um pouco fora do lugar.</td></tr>
+<tr><th>Desenho de desbloqueio difícil</th><td data-c="Resultado"><b class="r-ok">Acertou</b></td><td data-c="O que aconteceu">Acertou o caminho e avisou que o começo era a parte menos certa.</td></tr>
+<tr><th>Número discado no telefone</th><td data-c="Resultado"><b class="r-meio">Com ajuda do som</b></td><td data-c="O que aconteceu">Errou na primeira vez. Acertou o 5876458 quando juntou o som das teclas, que tem nome técnico (DTMF), com o movimento do dedo.</td></tr>
+<tr><th>Senha com letras</th><td data-c="Resultado"><b class="r-nao">Errou</b></td><td data-c="O que aconteceu">Chutou outra palavra e avisou que a confiança era baixa.</td></tr>
+<tr><th>Senha de quatro números, numa conversa</th><td data-c="Resultado"><b class="r-ok">Acertou</b></td><td data-c="O que aconteceu">A senha era 2418. Acertou no primeiro palpite, depois de quase 5 minutos.</td></tr>
+<tr><th>A mesma senha, em outra conversa</th><td data-c="Resultado"><b class="r-nao">Errou</b></td><td data-c="O que aconteceu">Disse 2837, com confiança baixa.</td></tr>
+<tr><th>Leitura labial de um mantra, sem som</th><td data-c="Resultado"><b class="r-nao">Errou</b></td><td data-c="O que aconteceu">Inventou uma conversa. Só reconheceu o mantra depois da dica de que era sânscrito.</td></tr>
+<tr><th>Leitura labial de um cochicho em inglês, sem som</th><td data-c="Resultado"><b class="r-meio">Em parte</b></td><td data-c="O que aconteceu">Começo e fim certos. No meio, o pedido de um chá virou outra coisa.</td></tr>
+<tr><th>Dado dentro do copo</th><td data-c="Resultado"><b class="r-nao">Errou</b></td><td data-c="O que aconteceu">Disse 4. Deu 1.</td></tr>
+<tr><th>Moeda</th><td data-c="Resultado"><b class="r-nao">Errou</b></td><td data-c="O que aconteceu">Disse cara. Deu coroa.</td></tr>
+</tbody></table></div>
+<p class="mini">A conclusão do próprio criador: o resultado depende da tarefa, do ângulo e da qualidade do vídeo. São poucos testes, feitos por uma pessoa só. Servem de sinal, não de regra.</p>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 4 perguntas</p>
+<h2>Dá para confiar no que a IA vê na sua mão?</h2>
+<p class="sub">Pense num colega que imita bem as pessoas. Às vezes ele acerta em cheio. Às vezes inventa, com a mesma cara séria.</p>
+<nav class="trilha" aria-label="As 4 perguntas"><a href="#parte-1">1. No celular</a><a href="#parte-2">2. Fora do celular</a><a href="#parte-3">3. Verdade ou exagero</a><a href="#parte-4">4. Como se proteger</a></nav>
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">O ChatGPT descobre a senha do seu celular?</h3>
+<p class="resposta">Às vezes. No teste gravado, ele <b>acertou uma senha de quatro números numa conversa e errou a mesma senha em outra</b>. Não é certeza, mas já é motivo para proteger a sua.</p>
+</div><figure><img alt="Mão segura um celular visto de costas, e um rastro de luz vermelha sai do polegar" height="505" loading="lazy" src="assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Escolha o que você usa e veja como foi no teste</h4>
+<div class="ops" data-grupo role="group" aria-label="O que você usa"><button type="button" data-ver="desenho">Desenho de ligar os pontos</button><button type="button" data-ver="num">Senha de quatro números</button><button type="button" data-ver="letras">Senha com letras</button><button type="button" data-ver="disca">Discar um telefone</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="desenho"><h5>Acertou os dois desenhos</h5><p>A câmera só via as costas do aparelho e a mão. No desenho simples, em Z, a IA acertou a forma. No complicado, cheio de voltas, acertou o caminho. Complicar o desenho não protegeu.</p></div>
+<div class="cx" data-caso="num"><h5>Acertou uma vez e errou outra</h5><p>Acertou no primeiro palpite e avisou que o primeiro número era o mais duvidoso. Em outra conversa, com a mesma senha, o palpite foi outro, e estava errado.</p></div>
+<div class="cx" data-caso="letras"><h5>Falhou</h5><p>Chutou outra palavra e avisou que a confiança era baixa. Foi um teste só: é um bom sinal para a senha com letras, não uma garantia.</p></div>
+<div class="cx" data-caso="disca"><h5>Só com a ajuda do som</h5><p>Na primeira vez, errou. Depois usou também o som das teclas, conferiu com o dedo e acertou os sete números.</p></div>
+</div>
+</div>
+<!-- SEM-FAZER: parte só para entender o resultado dos testes; o guia não ensina a descobrir a senha de ninguém, e o que fazer está na parte 4 -->
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Marina viu o vídeo e disse: “então a IA lê qualquer senha pela mão”. O que falta na frase?</p>
+<div class="ops"><button type="button" data-q="Ela acertou uma senha, e errou essa mesma senha em outra conversa.">Nada, foi isso que o vídeo provou</button><button type="button" data-q="Houve acerto de verdade. Por isso vale a pena se proteger.">Dizer que o vídeo é todo falso</button><button type="button" data-q="ok|Certo. Ela acertou e errou a mesma senha, e falhou na de letras. É um risco, não uma certeza.">Dizer que ela também errou</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>Por que o som da tecla conta tanto?</summary><p>Cada tecla do telefone tem um apito próprio. O nome técnico é DTMF. No teste do número discado, a própria IA escreveu que decifrou esses apitos e conferiu com o movimento do dedo. Na fala, o criador do vídeo não explica isso.</p></details>
+<details><summary>Na senha de quatro números, ela usou o som?</summary><p>Segundo o próprio ChatGPT, não: teria sido só pelo movimento do dedo, sem ouvir o áudio. Mas isso é o que a IA diz de si mesma. Ninguém de fora conferiu.</p></details>
+<details><summary>Por que acertou numa conversa e errou em outra?</summary><p>Ninguém sabe ao certo. O criador conta que o acerto saiu na conversa em que ele já vinha fazendo vários testes naquele dia, e estranhou a diferença. Isso não prova que a conversa longa ajudou.</p></details>
+<details><summary>Que modelo foi usado?</summary><p>O GPT-6.3 Astra, da OpenAI, lançado em 11/12/2026, no nível de esforço chamado “Extra High”. É o tempo que a IA gasta pensando antes de responder. Na senha de quatro números, foram 4 minutos e 59 segundos.</p></details>
+<details><summary>Qual é a chance de acertar no puro chute?</summary><p>Uma senha de quatro números tem 10.000 combinações. Um palpite às cegas acerta uma vez em 10.000. A conta é nossa.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> você tampa a carta, mas mexe os lábios enquanto lê. Quem olha não vê o papel, e mesmo assim pega uma parte.</p>
+<p class="guarde"><span>Guarde isto</span> Esconder a tela não esconde a mão.</p>
+</article>
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">E fora do celular, o que ele consegue ler?</h3>
+<p class="resposta">Na caneta, foi muito bem. No papel picado, <b>completou com o que não existia</b>. Na leitura labial, no dado e na moeda, errou quase tudo.</p>
+</div><figure><img alt="Caneta escreve sobre papel escuro e deixa um rastro de luz azul no ar" height="505" loading="lazy" src="assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Escolha o teste e veja até onde dá para acreditar</h4>
+<div class="ops" data-grupo role="group" aria-label="O teste"><button type="button" data-ver="caneta">Caneta no papel</button><button type="button" data-ver="papel">Foto picada</button><button type="button" data-ver="labio">Lábios sem som</button><button type="button" data-ver="sorte">Dado e moeda</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="caneta"><h5>O resultado mais firme de todos</h5><p>A câmera mostra a mão, e o papel fica escondido. A IA seguiu a caneta e redesenhou as três frases. Ainda avisou em qual palavra tinha menos certeza. Um repórter do The Verge repetiu por conta própria e também deu certo.</p></div>
+<div class="cx" data-caso="papel"><h5>Quando falta pedaço, ela inventa</h5><p>A foto rasgada à mão foi remontada. A do triturador, só em parte: na imagem final apareceu uma pessoa famosa que nunca esteve na foto.</p></div>
+<div class="cx" data-caso="labio"><h5>A fama é maior que o resultado</h5><p>Do mantra sem som, saiu uma conversa que não existiu. Do cochicho em inglês, ela pegou o começo e o fim. Desconfie de vídeo que jura saber o que um famoso cochichou.</p></div>
+<div class="cx" data-caso="sorte"><h5>Errou os dois</h5><p>No dado, disse quatro e deu um. Na moeda, disse cara e deu coroa. A moeda estava na imagem, e mesmo assim ela errou.</p></div>
+</div>
+</div>
+<!-- SEM-FAZER: parte só para entender os testes de escrita, foto, lábios, dado e moeda; não há nada a executar -->
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Chega no seu grupo um vídeo mudo de um artista, com a legenda “a IA leu os lábios dele”. O que você faz?</p>
+<div class="ops"><button type="button" data-q="ok|Certo. Na leitura labial, ela inventou uma conversa inteira. Sem outra prova, é só um palpite.">Desconfio até ver outra prova</button><button type="button" data-q="Nos dois testes de lábios sem som, ela errou tudo ou parte da frase.">Repasso, a IA assistiu ao vídeo</button><button type="button" data-q="Com a caneta ela foi bem. O que muda é a tarefa.">Concluo que a IA nunca acerta nada</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>Como foi a leitura labial do mantra?</summary><p>Sem dica, a IA errou tudo. Quando o criador contou que era sânscrito, ela acertou o nome do mantra. A dica fez boa parte do trabalho.</p></details>
+<details><summary>E a do cochicho em inglês?</summary><p>A frase dizia, no meio, “now I need a tea” (agora eu preciso de um chá). A IA entendeu “now edit it” (agora edite isso). O começo e o fim estavam certos.</p></details>
+<details><summary>Quanto tempo levou a foto rasgada?</summary><p>De 8 a 10 minutos, segundo o criador. Essa foi rasgada à mão. No triturador, o resultado piorou.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> quem conta uma história e esquece um pedaço costuma completar com o que parece certo.</p>
+<p class="guarde"><span>Guarde isto</span> Quando falta pista, a IA inventa com cara de verdade.</p>
+</article>
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">É verdade ou é exagero?</h3>
+<p class="resposta">Um pouco dos dois. <b>Uma empresa teve bons acertos, e um repórter não passou do chute.</b> Já os estudos mais antigos mostram que a mão entrega senha desde antes do ChatGPT.</p>
+</div><figure><img alt="Balança com um celular num prato e três dados no outro" height="505" loading="lazy" src="assets/parte-3.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Escolha quem testou e veja o que encontrou</h4>
+<div class="ops" data-grupo role="group" aria-label="Quem testou"><button type="button" data-ver="emp">Uma empresa, 2026</button><button type="button" data-ver="rep">O The Verge, 2026</button><button type="button" data-ver="des">Estudo do desenho, 2017</button><button type="button" data-ver="cx">Estudo do caixa, 2021</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="emp"><h5>Senha certa em 4 de 5 vídeos</h5><p>A startup americana Intelligence escondeu a tela. Em quatro vídeos, a senha estava entre os dez primeiros palpites do ChatGPT. Mas foram só cinco vídeos, e eles tinham som. <a href="https://aiacumen.org/blog/can-gpt-6-3-astra-guess-your-pin" target="_blank" rel="noopener">Ler a checagem</a> (em inglês).</p></div>
+<div class="cx" data-caso="rep"><h5>Na senha, nada melhor que um chute</h5><p>O repórter do site The Verge tentou repetir, e a senha não saiu. Já a escrita com a caneta a IA leu palavra por palavra, várias vezes. <a href="https://aiacumen.org/blog/can-gpt-6-3-astra-guess-your-pin" target="_blank" rel="noopener">Ler a checagem</a> (em inglês).</p></div>
+<div class="cx" data-caso="des"><h5>95% dos desenhos em até 5 tentativas</h5><p>Os pesquisadores filmaram a uns 2 metros, sem ver a tela, e testaram 120 desenhos. O complicado foi o mais fácil: sobra menos dúvida sobre o caminho do dedo. <a href="https://eprints.whiterose.ac.uk/id/eprint/151222/" target="_blank" rel="noopener">Ver o estudo</a> (em inglês).</p></div>
+<div class="cx" data-caso="cx"><h5>4 em cada 10 senhas, com a mão coberta</h5><p>Uma IA treinada só para caixa eletrônico descobriu, no melhor resultado, 41% das senhas de quatro números em até três tentativas. Cobrir o teclado inteiro é o que atrapalha. <a href="https://arxiv.org/abs/2110.08113" target="_blank" rel="noopener">Ver o estudo</a> (em inglês).</p></div>
+</div>
+</div>
+<!-- SEM-FAZER: parte só para comparar o que outros testes e estudos encontraram; o que fazer está na parte 4 -->
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Seu Jorge usa um desenho cheio de voltas e se sente seguro. O que o estudo de 2017 diz a ele?</p>
+<div class="ops"><button type="button" data-q="Foi o contrário: o complicado foi o mais fácil de descobrir pelo vídeo.">Que quanto mais voltas, melhor</button><button type="button" data-q="ok|Certo. Naquele estudo, o complicado foi o mais fácil. A senha longa, com letras, é a troca sugerida aqui.">Que é melhor trocar o desenho</button><button type="button" data-q="O estudo filmou a uns 2 metros, sem ver a tela.">Que só corre risco se mostrar a tela</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>Quatro de cinco é muito?</summary><p>É bem mais que sorte. No chute, a chance de a senha estar entre dez palpites seria de uma em mil em cada vídeo. A conta é nossa. Só que cinco vídeos são poucos, e o som pode ter ajudado.</p></details>
+<details><summary>Outras IAs conseguiram?</summary><p>No teste da mesma empresa, o Gemini 4 Neon, do Google, acertou um de cinco vídeos. O Claude Opus 5.5, da Anthropic, não quis fazer.</p></details>
+<details><summary>Senha maior ajuda no caixa?</summary><p>Um pouco. No estudo de 2021, com cinco números, o acerto caiu de 41% para 30% em até três tentativas.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> um amigo acertou o placar do jogo uma vez. É bom ouvir, mas você ainda não aposta a casa.</p>
+<p class="guarde"><span>Guarde isto</span> Não é mágica, mas já deixou de ser impossível.</p>
+</article>
+
+<article class="parte" id="parte-4" aria-labelledby="p4h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p4h">Como proteger a sua senha hoje?</h3>
+<p class="resposta"><b>Dê menos pista.</b> Ajuste o celular uma vez e cuide da mão nos lugares em que há gente ou câmera por perto.</p>
+</div><figure><img alt="Uma mão segura o celular junto ao corpo e a outra cobre a tela inteira" height="505" loading="lazy" src="assets/parte-4.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Escolha onde você está e veja o que fazer</h4>
+<div class="ops" data-grupo role="group" aria-label="Onde você está"><button type="button" data-ver="rua">Na rua ou no ônibus</button><button type="button" data-ver="caixa">No caixa eletrônico</button><button type="button" data-ver="disca">Discando perto de alguém</button><button type="button" data-ver="posta">Postando um vídeo</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="rua"><h5>Digital ou rosto</h5><p>Se o celular pedir a senha mesmo assim, vire a tela para o corpo e cubra a mão e o teclado inteiro.</p></div>
+<div class="cx" data-caso="caixa"><h5>A outra mão vira um telhado</h5><p>Cubra o teclado inteiro, de ponta a ponta, e não só os dedos que digitam.</p></div>
+<div class="cx" data-caso="disca"><h5>Teclas sem som</h5><p>Com o apito desligado, quem grava perto de você leva uma pista a menos.</p></div>
+<div class="cx" data-caso="posta"><h5>Corte o trecho da mão</h5><p>Assista antes de publicar. Apareceu a sua mão digitando uma senha? Tire essa parte.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">Três ajustes no celular, uma vez só</h4></div>
+<p class="antes">O nome de cada menu muda de um aparelho para outro. Use a busca que fica no alto dos Ajustes.</p>
+<ol class="faz">
+<li><div><h5>Você faz</h5><p>Busque “digital” ou “rosto” e cadastre o seu.</p></div><div><h5>Aparece</h5><p>O celular passa a abrir sem você digitar.</p></div><div><h5>Se der errado</h5><p>Ele ainda pede a senha de vez em quando? É normal. Cubra a mão e digite.</p></div></li>
+<li><div><h5>Você faz</h5><p>Busque “bloqueio de tela” e troque o desenho por uma senha longa, com letras.</p></div><div><h5>Aparece</h5><p>O celular pede a senha nova duas vezes.</p></div><div><h5>Se der errado</h5><p>Medo de esquecer? Junte palavras que só você ligaria e treine em casa.</p></div></li>
+<li><div><h5>Você faz</h5><p>Busque “tons de discagem” ou “som do teclado” e desligue o som ao discar.</p></div><div><h5>Aparece</h5><p>As teclas do telefone ficam mudas.</p></div><div><h5>Se der errado</h5><p>Ainda apita ou não achou? Abra o aplicativo Telefone e olhe os ajustes dele.</p></div></li>
+</ol>
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Lia está no ônibus cheio e precisa abrir o celular. O que é melhor?</p>
+<div class="ops"><button type="button" data-q="Rápido ou devagar, a mão aparece do mesmo jeito.">Digitar a senha bem rápido</button><button type="button" data-q="Baixar o brilho esconde a tela, não a mão.">Baixar o brilho da tela</button><button type="button" data-q="ok|Certo. Sem digitar, não sobra senha para filmar.">Usar a digital, sem digitar</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>O meu celular embaralha os números?</summary><p>Depende do aparelho. A Motorola explica essa opção na <a href="https://help.motorola.com/hc/7173/16/global/en-us/CGT2004134120.html" target="_blank" rel="noopener">página de ajuda dela</a> (em inglês, com o nome “PIN pad scramble”). Nas outras marcas, não confirmamos. Procure nos ajustes de bloqueio de tela.</p></details>
+<details><summary>Digital e rosto são perfeitos?</summary><p>Não. Eles resolvem um problema: não há senha para filmar. A senha continua existindo por trás, e por isso ela também precisa ser boa.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> você já não diz a senha do cartão em voz alta. Agora, também não a mostre com a mão.</p>
+<p class="guarde"><span>Guarde isto</span> Se ninguém vê a mão nem ouve a tecla, sobra só o chute.</p>
+</article>
+
+<div class="lado"><h3>As 4 perguntas lado a lado</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Pergunta</th><th>Resposta curta</th><th>O que fazer com ela</th></tr></thead><tbody>
+<tr><th>1 · No celular</th><td data-c="Resposta curta">acerta às vezes</td><td data-c="O que fazer com ela">tratar a mão como parte da senha</td></tr>
+<tr><th>2 · Fora do celular</th><td data-c="Resposta curta">lê a caneta, inventa o resto</td><td data-c="O que fazer com ela">desconfiar de vídeo que “lê lábios”</td></tr>
+<tr><th>3 · Verdade ou exagero</th><td data-c="Resposta curta">possível, mas incerto</td><td data-c="O que fazer com ela">cuidar sem pânico</td></tr>
+<tr><th>4 · Como se proteger</th><td data-c="Resposta curta">dar menos pista</td><td data-c="O que fazer com ela">ajustar o celular hoje</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas perguntas antes de se assustar ou relaxar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Acho que filmaram a minha senha. E agora?</h3>
+<p class="sub">Troque a senha. É rápido, e o vídeo antigo perde o valor.</p>
+<figure class="q-img"><img alt="Mão cobre o teclado de um caixa eletrônico, com uma câmera ao fundo" height="507" loading="lazy" src="assets/questao-1.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Faça logo</h3>
+<ul class="lista sim">
+<li><div><strong>Troque a senha do celular</strong><span>num lugar em que ninguém veja a sua mão.</span></div></li>
+<li><div><strong>Usa a mesma em outro lugar?</strong><span>Troque lá também.</span></div></li>
+<li><div><strong>Era a senha do cartão?</strong><span>Fale com o seu banco pelo canal oficial.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Não resolve</h3>
+<ul class="lista">
+<li><div><strong>Mudar só o último número</strong><span>a senha nova fica parecida demais com a antiga.</span></div></li>
+<li><div><strong>Fazer um desenho mais complicado</strong><span>no estudo de 2017, foi o mais fácil de descobrir.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> perdeu a chave na rua? Você troca a fechadura, não a cor da porta.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Essa visão tem um lado bom?</h3>
+<p class="sub">Tem. A mesma IA que segue a mão pode ajudar quem precisa ser entendido.</p>
+<figure class="q-img"><img alt="Tiras de papel picado se juntam e formam uma folha inteira" height="507" loading="lazy" src="assets/questao-2.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Onde pode ajudar um dia</h3>
+<ul class="lista sim">
+<li><div><strong>Entender quem fala por sinais</strong><span>seguindo o movimento das mãos.</span></div></li>
+<li><div><strong>Recuperar um documento rasgado</strong><span>juntando os pedaços.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O cuidado que continua</h3>
+<ul class="lista">
+<li><div><strong>A IA completa o que falta</strong><span>num documento, um pedaço inventado pode mudar tudo.</span></div></li>
+<li><div><strong>Ela pode errar sem mudar o tom</strong><span>confira com o original ou com outra pessoa.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o mesmo binóculo serve para ver passarinho e para olhar a janela do vizinho.</p>
+</div>
+</div></section>
+
+<!-- SEM-IA: guia só de leitura; não chama IA nem API -->
+<section id="quanto-custa"><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>Ler é grátis, e proteger a senha também</h2>
+<p class="sub">Você não paga nada por este guia e não precisa de assinatura. Não há cobrança por uso.</p>
+<div class="duas">
+<div class="bloco"><h3>🔐 Os cinco jeitos</h3><p class="mut">Usam o que já vem no seu celular. Não há aplicativo para comprar.</p></div>
+<div class="bloco"><h3>🧠 O pedido pronto (opcional)</h3><p class="mut">Se você colar o pedido na IA que já usa, a conversa gasta o limite do seu plano. Confira o preço no site oficial.</p></div>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de começar</p>
+<h2>O que você precisa ter, e o que o guia não promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>O seu celular na mão.</strong><span>Para fazer os três ajustes enquanto lê.</span></div></li>
+<li><div><strong>Alguns minutos num lugar tranquilo.</strong><span>Sem ninguém olhando enquanto você cria a senha nova.</span></div></li>
+<li><div><strong>Uma IA de conversa, se quiser ajuda.</strong><span>Ela mostra o caminho dos menus do seu aparelho.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O guia não promete</h3>
+<ul class="lista">
+<li><div><strong>Ensinar a descobrir a senha de alguém.</strong><span>Aqui só há defesa.</span></div></li>
+<li><div><strong>Segurança total.</strong><span>Os cinco jeitos tiram pistas. Não protegem de golpe nem de roubo.</span></div></li>
+<li><div><strong>Um teste nosso.</strong><span>O INEMA documentou o assunto e não refez os testes.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<!-- SEM-KIT: projeto só de documentação, sem programa para baixar -->
+<section id="traz"><div class="wrap">
+<p class="kicker">O que vem no guia</p>
+<h2>Tudo o que você encontra aqui, em uma lista</h2>
+<div class="duas">
+<div class="bloco"><h3>Para entender</h3><ul class="lista sim">
+<li><div><strong><a href="#testes">O placar</a></strong><span>cada teste, com o acerto, o erro e a ressalva.</span></div></li>
+<li><div><strong><a href="#parte-1">A senha do celular</a></strong><span>desenho, quatro números, letras e número discado.</span></div></li>
+<li><div><strong><a href="#parte-3">Os outros testes e estudos</a></strong><span>o que encontraram, com o link de cada um.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Para se proteger</h3><ul class="lista sim">
+<li><div><strong><a href="#passos">Os cinco jeitos</a></strong><span>o que fazer e por quê.</span></div></li>
+<li><div><strong><a href="#parte-4">Os três ajustes</a></strong><span>o que mudar no celular, passo a passo.</span></div></li>
+<li><div><strong><a href="#comecar">O pedido pronto</a></strong><span>para a sua IA achar os menus do seu aparelho.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Comece agora</p>
+<h2>Peça ajuda para ajustar o seu celular</h2>
+<ol class="tres">
+<li><p>Abra a IA que você já usa e cole o pedido.</p></li>
+<li><p>Diga a marca e o modelo do seu celular. Nunca escreva a sua senha.</p></li>
+<li><p>Faça um ajuste por vez, com o aparelho na mão.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você só precisa copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Quero proteger a senha do meu próprio celular de quem possa filmar a minha mão ou gravar o som das teclas. Fale em linguagem simples, faça uma pergunta de cada vez e espere eu dizer que terminei antes de passar para o próximo ajuste. Comece perguntando a marca, o modelo e a versão do sistema do meu celular. Depois me guie, na ordem: 1) ligar o desbloqueio pela digital ou pelo rosto; 2) trocar o desenho de ligar os pontos ou a senha curta por uma senha longa, com letras; 3) desligar o som das teclas do telefone; 4) ver se o meu aparelho tem a opção de embaralhar os números na tela de bloqueio e, se tiver, ligar. Se você não tiver certeza do nome de um menu no meu modelo, diga isso e me ensine a usar a busca dos ajustes. Nunca me peça a minha senha, nem um vídeo ou uma foto de mim digitando. No fim, faça uma lista curta do que mudou e do que devo cuidar na rua, no ônibus e no caixa eletrônico.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender?</h3><p class="mut">Leia o <a href="#testes">placar</a> e as <a href="#jeitos">quatro perguntas</a>. Não precisa colar nada.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há o que instalar. O texto deste guia está em <a href="https://github.com/inematds/chatgpt63-adivinha" target="_blank" rel="noopener">github.com/inematds/chatgpt63-adivinha</a>.</p></div>
+<div class="bloco"><h3>Quer as fontes?</h3><p class="mut">O <a href="https://github.com/inematds/chatgpt63-adivinha/blob/main/README.md" target="_blank" rel="noopener">README</a> resume os fatos, os links e como o assunto foi documentado.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>De onde vem cada número</h2>
+<div class="numeros">
+<div class="numero"><b>1 a 1</b><span>a mesma senha de quatro números: um acerto numa conversa e um erro em outra, no teste gravado.</span></div>
+<div class="numero"><b>4 de 5</b><span>vídeos com a senha certa entre dez palpites, no teste de uma empresa. Os vídeos tinham som.</span></div>
+<div class="numero"><b>95%</b><span>de 120 desenhos descobertos em até cinco tentativas, num estudo de 2017.</span></div>
+<div class="numero"><b>41%</b><span>das senhas de quatro números, no melhor resultado de um estudo de 2021 com a mão coberta.</span></div>
+</div>
+<p class="sub fonte">Fontes: vídeo de um criador indiano de tecnologia (dezembro de 2026, em hindi), conferido na tela e na fala. O vídeo é de outra pessoa, e por isso não tem link aqui. Testes da Intelligence e do The Verge, contados por <a href="https://aiacumen.org/blog/can-gpt-6-3-astra-guess-your-pin" target="_blank" rel="noopener">AI Acumen</a>. <a href="https://eprints.whiterose.ac.uk/id/eprint/151222/" target="_blank" rel="noopener">Estudo do desenho de desbloqueio</a> (NDSS 2017). <a href="https://arxiv.org/abs/2110.08113" target="_blank" rel="noopener">Estudo do caixa eletrônico</a> (arXiv 2110.08113, de 2021). Todos em inglês. Conferidos em 28/12/2026.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas de quem acabou de ler</h2>
+<div class="faq">
+<details><summary>Preciso parar de usar senha de quatro números?</summary><p>Se o seu celular aceita uma senha longa, com letras, ela é a troca sugerida aqui. Se você ficar com a de quatro números, use a digital em público e cubra a mão quando digitar.</p></details>
+<details><summary>Vocês testaram isso?</summary><p>Não. Os testes são de um criador indiano. O INEMA conferiu a tela e a fala do vídeo, leu as outras fontes e documentou.</p></details>
+<details><summary>Película de privacidade resolve?</summary><p>Ela esconde a tela de quem olha de lado. A mão continua aparecendo, e foi a mão que a IA seguiu nestes testes.</p></details>
+<details><summary>O ChatGPT está me filmando?</summary><p>Não é disso que o guia trata. Nos testes, uma pessoa gravou o vídeo e o enviou à IA. O risco está em quem filma a sua mão, ou no vídeo que você mesmo publica.</p></details>
+<details><summary>Este guia é da OpenAI?</summary><p>Não. É um guia independente e gratuito do INEMA. ChatGPT é um produto da OpenAI.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho" id="fecho"><div class="wrap">
+<h2>Você ainda usa o desenho de ligar os pontos no seu celular?</h2>
+<p>O guia com o placar dos testes e os cinco jeitos de se proteger é grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="#passos">Os cinco jeitos</a> <span>·</span> <a href="#testes">O placar</a> <span>·</span> <a href="#prova">As fontes</a></p>
+</div></section>
+<script>document.addEventListener('DOMContentLoaded',function(){var a=document.querySelector('.passa a[href="#comecar"]');if(a)a.textContent='Levar para a minha IA'})</script>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>ChatGPT Adivinha · guia do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/chatgpt63-adivinha" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir", "proximo": "Próximo: ", "voltar": "Voltar: ", "pegar": "Pegar o kit", "ainda": "Ainda não. "};
+(function(){
+  var K='chatgpt63-adivinha-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>
